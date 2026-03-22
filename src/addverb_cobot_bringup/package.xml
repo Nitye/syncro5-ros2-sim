@@ -12,8 +12,7 @@
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
 
-  <depend>quadruped_description</depend>
-  <depend>quadruped_control</depend>
+  <depend>addverb_cobot_description</depend>
   <depend>launch</depend>
   <depend>launch_ros</depend>
 

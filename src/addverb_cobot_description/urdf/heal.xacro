@@ -1,6 +1,27 @@
-<?xml version="1.0" ?>
-<robot name="robot">
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="robot">
+  <link name="world"/>
+  <joint name="world_fixed" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
   <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://addverb_cobot_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://addverb_cobot_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
     <inertial>
       <origin rpy="0 0 0" xyz="0 0 0.019"/>
       <mass value="3.729"/>
@@ -12,21 +33,6 @@
         iyz="-4.998E-06"
         izz="0.022458155" />
     </inertial>
-    <visual>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
-      <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/base_link.STL"/>
-      </geometry>
-      <material name="">
-        <color rgba="0.75294 0.75294 0.75294 1"/>
-      </material>
-    </visual>
-    <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
-      <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/base_link.STL"/>
-      </geometry>
-    </collision>
   </link>
   <link name="link1">
     <inertial>
@@ -44,27 +50,27 @@
         izz="0.015930027" />
     </inertial>
     <visual>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/link1.STL"/>
+        <mesh filename="package://addverb_cobot_description/meshes/link1.STL" />
       </geometry>
       <material name="">
-        <color rgba="0.75294 0.75294 0.75294 1"/>
+        <color rgba="0.75294 0.75294 0.75294 1" />
       </material>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/link1.STL"/>
+        <mesh filename="package://addverb_cobot_description/meshes/link1.STL" />
       </geometry>
     </collision>
   </link>
   <joint name="joint1" type="revolute">
-    <origin rpy="0 0 0" xyz="0 0 0"/>
-    <parent link="base_link"/>
-    <child link="link1"/>
-    <axis xyz="0 0 1"/>
-    <limit effort="150" lower="-3.141592653589793" upper="3.141592653589793" velocity="3"/>
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="link1" />
+    <axis xyz="0 0 1" />
+    <limit lower="-${pi}" upper="${pi}" effort="150" velocity="3" />
   </joint>
   <link name="link2">
     <inertial>
@@ -82,27 +88,27 @@
         izz="0.001453264" />
     </inertial>
     <visual>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/link2.STL"/>
+        <mesh filename="package://addverb_cobot_description/meshes/link2.STL" />
       </geometry>
       <material name="">
-        <color rgba="0.75294 0.75294 0.75294 1"/>
+        <color rgba="0.75294 0.75294 0.75294 1" />
       </material>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/link2.STL"/>
+        <mesh filename="package://addverb_cobot_description/meshes/link2.STL" />
       </geometry>
     </collision>
   </link>
   <joint name="joint2" type="revolute">
-    <origin rpy="0 0 0" xyz="0 0 0.346"/>
-    <parent link="link1"/>
-    <child link="link2"/>
-    <axis xyz="1 0 0"/>
-    <limit effort="150" lower="-2.05" upper="0.75" velocity="1"/>
+    <origin xyz="0 0 0.346" rpy="0 0 0" />
+    <parent link="link1" />
+    <child link="link2" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.05" upper="0.75" effort="150" velocity="1" />
   </joint>
   <link name="link3">
     <inertial>
@@ -120,27 +126,27 @@
         izz="0.023306443" />
     </inertial>
     <visual>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/link3.STL"/>
+        <mesh filename="package://addverb_cobot_description/meshes/link3.STL" />
       </geometry>
       <material name="">
-        <color rgba="0.75294 0.75294 0.75294 1"/>
+        <color rgba="0.75294 0.75294 0.75294 1" />
       </material>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/link3.STL"/>
+        <mesh filename="package://addverb_cobot_description/meshes/link3.STL" />
       </geometry>
     </collision>
   </link>
   <joint name="joint3" type="revolute">
-    <origin rpy="0 0 0" xyz="0 0 0.305"/>
-    <parent link="link2"/>
-    <child link="link3"/>
-    <axis xyz="-1 0 0"/>
-    <limit effort="150" lower="-1" upper="1" velocity="5"/>
+    <origin xyz="0 0 0.305" rpy="0 0 0" />
+    <parent link="link2" />
+    <child link="link3" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-1" upper="1" effort="150" velocity="5" />
   </joint>
   <link name="link4">
     <inertial>
@@ -158,27 +164,27 @@
         izz="0.004130374" />
     </inertial>
     <visual>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/link4.STL"/>
+        <mesh filename="package://addverb_cobot_description/meshes/link4.STL" />
       </geometry>
       <material name="">
-        <color rgba="0.75294 0.75294 0.75294 1"/>
+        <color rgba="0.75294 0.75294 0.75294 1" />
       </material>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/link4.STL"/>
+        <mesh filename="package://addverb_cobot_description/meshes/link4.STL" />
       </geometry>
     </collision>
   </link>
   <joint name="joint4" type="revolute">
-    <origin rpy="0 0 0" xyz="-0.0009127 0.36813 0"/>
-    <parent link="link3"/>
-    <child link="link4"/>
-    <axis xyz="0 1 0"/>
-    <limit effort="80" lower="-3.141592653589793" upper="3.141592653589793" velocity="1"/>
+    <origin xyz="-0.0009127 0.36813 0" rpy="0 0 0" />
+    <parent link="link3" />
+    <child link="link4" />
+    <axis xyz="0 1 0" />
+    <limit lower="-${pi}" upper="${pi}" effort="80" velocity="1" />
   </joint>
   <link name="link5">
     <inertial>
@@ -196,29 +202,29 @@
         izz="0.001857540" />
     </inertial>
     <visual>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/link5.STL"/>
+        <mesh filename="package://addverb_cobot_description/meshes/link5.STL" />
       </geometry>
       <material name="">
-        <color rgba="0.75294 0.75294 0.75294 1"/>
+        <color rgba="0.75294 0.75294 0.75294 1" />
       </material>
     </visual>
     <collision>
-      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://addverb_cobot_description/meshes/link5.STL"/>
+        <mesh filename="package://addverb_cobot_description/meshes/link5.STL" />
       </geometry>
     </collision>
   </link>
   <joint name="joint5" type="revolute">
-    <origin rpy="0 0 0" xyz="0 0 0"/>
-    <parent link="link4"/>
-    <child link="link5"/>
-    <axis xyz="-0.5 0.86603 0"/>
-    <limit effort="80" lower="-3.141592653589793" upper="3.141592653589793" velocity="1"/>
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="link4" />
+    <child link="link5" />
+    <axis xyz="-0.5 0.86603 0" />
+    <limit lower="-${pi}" upper="${pi}" effort="80" velocity="1" />
   </joint>
-  <link name="end-effector">
+<link name="end-effector">
     <inertial>
       <origin
         xyz="0 0 -0.0014"
@@ -235,13 +241,12 @@
     </inertial>
   </link>
   <joint name="joint6" type="revolute">
-    <origin rpy="0 0 0" xyz="0 0 -0.0975"/>
-    <parent link="link5"/>
-    <child link="end-effector"/>
-    <axis xyz="0 0 -1"/>
-    <limit effort="80" lower="-3.141592653589793" upper="3.141592653589793" velocity="1"/>
+    <origin xyz="0 0 -0.0975" rpy="0 0 0" />
+    <parent link="link5" />
+    <child link="end-effector" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-${pi}" upper="${pi}" effort="80" velocity="1" />
   </joint>
-  
   <link
     name="robotiq_85_base_link">
     <inertial>
@@ -340,7 +345,11 @@
       link="left_outer_knuckle" />
     <axis
       xyz="0 -1 0" />
-    <limit lower="0" upper="0.725" velocity="2.0" effort="1000" />
+    <limit
+	  lower="0"
+      upper="0.725"
+      velocity="2.0"
+      effort="1000" />
   </joint>
   <link
     name="left_outer_finger">
@@ -758,5 +767,4 @@
     <axis
       xyz="0 1 0" />
   </joint>
-  
 </robot>

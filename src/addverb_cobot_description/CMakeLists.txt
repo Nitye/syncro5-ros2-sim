@@ -9,7 +9,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 
 install(
-  DIRECTORY launch urdf meshes rviz ros2_control
+  DIRECTORY launch urdf meshes rviz config
   DESTINATION share/${PROJECT_NAME}
 )
 
