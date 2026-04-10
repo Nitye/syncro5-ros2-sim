@@ -1,89 +1,48 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <gazebo reference="base_link">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
 
-  <gazebo reference="link1">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
+    <!-- Load gz_ros2_control plugin into Gazebo -->
+    <gazebo>
+        <plugin filename="gz_ros2_control-system"
+                name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+            <parameters>$(find addverb_cobot_sim)/config/gazebo_controllers.yaml</parameters>
+        </plugin>
+    </gazebo>
 
-  <gazebo reference="link2">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
+    <!-- Link friction properties for realistic simulation -->
+    <gazebo reference="base_link">
+        <mu1>0.9</mu1>
+        <mu2>0.9</mu2>
+    </gazebo>
 
-  <gazebo reference="link3">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
-  
-  <gazebo reference="link4">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
-  
-  <gazebo reference="link5">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
+    <gazebo reference="link1">
+        <mu1>0.6</mu1>
+        <mu2>0.6</mu2>
+    </gazebo>
 
-  <gazebo reference="end-effector">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
+    <gazebo reference="link2">
+        <mu1>0.6</mu1>
+        <mu2>0.6</mu2>
+    </gazebo>
 
-  <gazebo reference="robotiq_85_base_link">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
+    <gazebo reference="link3">
+        <mu1>0.6</mu1>
+        <mu2>0.6</mu2>
+    </gazebo>
 
-  <gazebo reference="left_outer_knuckle">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
+    <gazebo reference="link4">
+        <mu1>0.6</mu1>
+        <mu2>0.6</mu2>
+    </gazebo>
 
-  <gazebo reference="left_outer_finger">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
+    <gazebo reference="link5">
+        <mu1>0.6</mu1>
+        <mu2>0.6</mu2>
+    </gazebo>
 
-  <gazebo reference="left_inner_knuckle">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
-
-  <gazebo reference="left_inner_finger">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
-
-  <gazebo reference="right_inner_knuckle">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
-
-  <gazebo reference="right_inner_finger">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
-
-  <gazebo reference="right_outer_knuckle">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
-
-  <gazebo reference="right_outer_finger">
-    <mu1>0.2</mu1>
-    <mu2>0.2</mu2> 
-  </gazebo>
-
-  <gazebo>
-    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
-      <parameters>$(find addverb_cobot_description)/config/ros2_control.yaml</parameters> 
-    </plugin>
-  </gazebo>
+    <gazebo reference="end-effector">
+        <mu1>0.8</mu1>
+        <mu2>0.8</mu2>
+    </gazebo>
 
 </robot>

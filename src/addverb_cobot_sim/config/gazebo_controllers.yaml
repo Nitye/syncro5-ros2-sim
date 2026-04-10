@@ -1,0 +1,38 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    sim_velocity_controller:
+      type: addverb_cobot_sim/SimVelocityController
+
+    sim_effort_controller:
+      type: addverb_cobot_sim/SimEffortController
+
+
+# joint_state_broadcaster reads all exported state interfaces automatically.
+# No extra params needed.
+
+sim_velocity_controller:
+  ros__parameters:
+    commands:
+      - joint1/velocity
+      - joint2/velocity
+      - joint3/velocity
+      - joint4/velocity
+      - joint5/velocity
+      - joint6/velocity
+    # No states — robot_state/state does not exist in Gazebo simulation
+
+sim_effort_controller:
+  ros__parameters:
+    commands:
+      - joint1/effort
+      - joint2/effort
+      - joint3/effort
+      - joint4/effort
+      - joint5/effort
+      - joint6/effort
+    # No states — robot_state/state does not exist in Gazebo simulation

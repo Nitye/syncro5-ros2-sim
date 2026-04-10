@@ -1,0 +1,19 @@
+<library path="addverb_cobot_sim_controllers">
+  <class name="addverb_cobot_sim/SimVelocityController"
+         type="addverb_cobot_sim::SimVelocityController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      Simulation velocity controller. Reuses vendor VelocityController logic
+      without utility/data_validator or robot_state state interface dependency.
+    </description>
+  </class>
+
+  <class name="addverb_cobot_sim/SimEffortController"
+         type="addverb_cobot_sim::SimEffortController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      Simulation effort controller. Reuses vendor EffortController logic
+      without utility/robot_config_info or robot_state state interface dependency.
+    </description>
+  </class>
+</library>
