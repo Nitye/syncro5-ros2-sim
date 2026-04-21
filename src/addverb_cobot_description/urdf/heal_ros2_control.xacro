@@ -11,8 +11,17 @@
         <param name="min">-3.141592653589793</param>
         <param name="max"> 3.141592653589793</param>
       </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <command_interface name="effort">
+        <param name="min">-150</param>
+        <param name="max"> 150</param>
+      </command_interface>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
+      <state_interface name="effort"/>
     </joint>
 
     <joint name="joint2">
@@ -20,8 +29,17 @@
         <param name="min">-2.05</param>
         <param name="max"> 0.75</param>
       </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <command_interface name="effort">
+        <param name="min">-150</param>
+        <param name="max"> 150</param>
+      </command_interface>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
+      <state_interface name="effort"/>
     </joint>
 
     <joint name="joint3">
@@ -29,8 +47,17 @@
         <param name="min">-1.0</param>
         <param name="max"> 1.0</param>
       </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <command_interface name="effort">
+        <param name="min">-150</param>
+        <param name="max"> 150</param>
+      </command_interface>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
+      <state_interface name="effort"/>
     </joint>
 
     <joint name="joint4">
@@ -38,8 +65,17 @@
         <param name="min">-3.141592653589793</param>
         <param name="max"> 3.141592653589793</param>
       </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <command_interface name="effort">
+        <param name="min">-80</param>
+        <param name="max"> 80</param>
+      </command_interface>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
+      <state_interface name="effort"/>
     </joint>
 
     <joint name="joint5">
@@ -47,8 +83,17 @@
         <param name="min">-3.141592653589793</param>
         <param name="max"> 3.141592653589793</param>
       </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <command_interface name="effort">
+        <param name="min">-80</param>
+        <param name="max"> 80</param>
+      </command_interface>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
+      <state_interface name="effort"/>
     </joint>
 
     <joint name="joint6">
@@ -56,8 +101,17 @@
         <param name="min">-3.141592653589793</param>
         <param name="max"> 3.141592653589793</param>
       </command_interface>
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <command_interface name="effort">
+        <param name="min">-80</param>
+        <param name="max"> 80</param>
+      </command_interface>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
+      <state_interface name="effort"/>
     </joint>
 
     <joint name="finger_joint">
@@ -67,7 +121,13 @@
       </command_interface>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
+      <state_interface name="effort"/>
     </joint>
 
+    <!-- robot_state/state GPIO is real-hardware only (GPIO 11 on the physical arm).
+         Not declared here — vendor controllers guard the state_interfaces_[0] check
+         when states: [] in sim, so no mock interface is needed. -->
+
   </ros2_control>
+
 </robot>

@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<!--
+  heal_ros2_control_vel.xacro
+  Exposes position + velocity command interfaces.
+  Use with: velocity_controller (vendor SimVelocityController)
+  Position interface present so Gazebo initialises joints correctly; it is NOT
+  claimed by any active controller in this mode — velocity_controller owns velocity.
+  Limits: ±1.8 rad/s matches vendor velocity limits from hardware manual.
+  NOTE: zero-velocity cmd = free fall in Gazebo. Add PD gravity compensation
+  externally (e.g. a separate effort publisher reading /joint_states) until a
+  proper GazeboSimSystem gravity comp solution is available.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <ros2_control name="addverb_cobot_controller" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+
+    <joint name="joint1">
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <joint name="joint2">
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <joint name="joint3">
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <joint name="joint4">
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <joint name="joint5">
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <joint name="joint6">
+      <command_interface name="velocity">
+        <param name="min">-1.8</param>
+        <param name="max"> 1.8</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <joint name="finger_joint">
+      <command_interface name="position">
+        <param name="min">0.0</param>
+        <param name="max">0.725</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+
+    <!-- robot_state/state is real-hardware only (GPIO 11).
+         Not declared here — VelocityController guards the state_interfaces_[0] check
+         when states: [] in sim (states key omitted from YAML). -->
+
+  </ros2_control>
+</robot>
