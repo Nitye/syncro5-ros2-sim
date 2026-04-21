@@ -257,18 +257,25 @@ namespace addverb_cobot_controllers
      */
     bool VelocityController::isValid_(const std::shared_ptr<std_msgs::msg::Float64MultiArray> &msg)
     {
-        addverb_cobot::hw_interface_defs::Velocity velocity_cmd;
+        // In sim, state_interfaces_ is empty — skip hardware validation entirely.
+        if (state_interfaces_.empty()) {
+            if (msg->data.size() < command_interfaces_.size()) {
+                RCLCPP_WARN(get_node()->get_logger(), "Command size mismatch: got %zu, expected %zu",
+                    msg->data.size(), command_interfaces_.size());
+                return false;
+            }
+            return true;
+        }
 
+        addverb_cobot::hw_interface_defs::Velocity velocity_cmd;
         velocity_cmd.cmd.assign(msg->data.begin(), msg->data.begin() + addverb_cobot::n_dof);
 
         auto validation_result = data_validator_->validateRequest(velocity_cmd);
-
         if (validation_result != addverb_cobot::error_codes::NoError)
         {
             RCLCPP_WARN(get_node()->get_logger(), "Invalid velocity command: %d", static_cast<int>(validation_result));
             return false;
         }
-
         return true;
     }
 
