@@ -239,6 +239,10 @@
         iyz="0.00"
         izz="5.7263E-05" />
     </inertial>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><sphere radius="0.001"/></geometry>
+    </collision>
   </link>
   <joint name="joint6" type="revolute">
     <origin xyz="0 0 -0.0975" rpy="0 0 0" />

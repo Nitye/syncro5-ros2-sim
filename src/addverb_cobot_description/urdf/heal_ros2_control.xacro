@@ -3,11 +3,7 @@
 
   <ros2_control name="addverb_cobot_controller" type="system">
     <hardware>
-      <!-- Our thin wrapper around GazeboSimSystemInterface.
-           Delegates all joint physics to the parent GazeboSimSystem,
-           and appends robot_state/state = 0.0 (eBase) so vendor
-           VelocityController and EffortController can activate. -->
-      <plugin>addverb_cobot_sim_hw/SimHWInterface</plugin>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
     </hardware>
 
     <joint name="joint1">
@@ -15,10 +11,10 @@
         <param name="min">-3.141592653589793</param>
         <param name="max"> 3.141592653589793</param>
       </command_interface>
-      <command_interface name="velocity">
+      <!-- <command_interface name="velocity">
         <param name="min">-1.8</param>
         <param name="max"> 1.8</param>
-      </command_interface>
+      </command_interface> -->
       <command_interface name="effort">
         <param name="min">-150</param>
         <param name="max"> 150</param>
@@ -33,10 +29,10 @@
         <param name="min">-2.05</param>
         <param name="max"> 0.75</param>
       </command_interface>
-      <command_interface name="velocity">
+      <!-- <command_interface name="velocity">
         <param name="min">-1.8</param>
         <param name="max"> 1.8</param>
-      </command_interface>
+      </command_interface> -->
       <command_interface name="effort">
         <param name="min">-150</param>
         <param name="max"> 150</param>
@@ -51,10 +47,10 @@
         <param name="min">-1.0</param>
         <param name="max"> 1.0</param>
       </command_interface>
-      <command_interface name="velocity">
+      <!-- <command_interface name="velocity">
         <param name="min">-1.8</param>
         <param name="max"> 1.8</param>
-      </command_interface>
+      </command_interface> -->
       <command_interface name="effort">
         <param name="min">-150</param>
         <param name="max"> 150</param>
@@ -69,10 +65,10 @@
         <param name="min">-3.141592653589793</param>
         <param name="max"> 3.141592653589793</param>
       </command_interface>
-      <command_interface name="velocity">
+      <!-- <command_interface name="velocity">
         <param name="min">-1.8</param>
         <param name="max"> 1.8</param>
-      </command_interface>
+      </command_interface> -->
       <command_interface name="effort">
         <param name="min">-80</param>
         <param name="max"> 80</param>
@@ -87,10 +83,10 @@
         <param name="min">-3.141592653589793</param>
         <param name="max"> 3.141592653589793</param>
       </command_interface>
-      <command_interface name="velocity">
+      <!-- <command_interface name="velocity">
         <param name="min">-1.8</param>
         <param name="max"> 1.8</param>
-      </command_interface>
+      </command_interface> -->
       <command_interface name="effort">
         <param name="min">-80</param>
         <param name="max"> 80</param>
@@ -105,10 +101,10 @@
         <param name="min">-3.141592653589793</param>
         <param name="max"> 3.141592653589793</param>
       </command_interface>
-      <command_interface name="velocity">
+      <!-- <command_interface name="velocity">
         <param name="min">-1.8</param>
         <param name="max"> 1.8</param>
-      </command_interface>
+      </command_interface> -->
       <command_interface name="effort">
         <param name="min">-80</param>
         <param name="max"> 80</param>
@@ -125,25 +121,12 @@
       </command_interface>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
+      <state_interface name="effort"/>
     </joint>
 
-    <!-- Mock robot_state GPIO.
-         VelocityController claims:  states: [robot_state/state]
-         EffortController claims:    states: [robot_state/state]
-         SimHWInterface always returns 1.0 (eMotion) — controllers run normally. -->
-    <gpio name="robot_state">
-      <state_interface name="state"/>
-    </gpio>
-
-    <!-- Future: uncomment when adding PTPJointController
-    <gpio name="time_cmd">
-      <command_interface name="time"/>
-    </gpio>
-    <gpio name="ptp_transfer">
-      <command_interface name="cmd"/>
-      <state_interface name="state"/>
-    </gpio>
-    -->
+    <!-- robot_state/state GPIO is real-hardware only (GPIO 11 on the physical arm).
+         Not declared here — vendor controllers guard the state_interfaces_[0] check
+         when states: [] in sim, so no mock interface is needed. -->
 
   </ros2_control>
 

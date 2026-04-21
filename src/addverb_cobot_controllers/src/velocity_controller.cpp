@@ -28,7 +28,12 @@ namespace addverb_cobot_controllers
         {
             data_validator_ = std::make_unique<addverb_cobot::DataValidator>(get_node()->get_logger());
             commands_ = get_node()->get_parameter("commands").as_string_array();
-            states_ = get_node()->get_parameter("states").as_string_array();
+            // states is optional in sim (omit the key from YAML entirely to run without it).
+            if (get_node()->has_parameter("states")) {
+                states_ = get_node()->get_parameter("states").as_string_array();
+            } else {
+                states_ = {};
+            }
         }
         catch (const std::exception &e)
         {
@@ -76,24 +81,29 @@ namespace addverb_cobot_controllers
     controller_interface::return_type VelocityController::update(
         const rclcpp::Time &time, const rclcpp::Duration &period)
     {
-        RobotState robot_state = static_cast<RobotState>(state_interfaces_[0].get_value());
-
-        if (robot_state == RobotState::eError)
+        // robot_state/state is only available on real hardware (GPIO 11).
+        // In simulation states_ is empty, so skip the check entirely.
+        if (!state_interfaces_.empty())
         {
-            if (!robot_in_error_.load(std::memory_order_acquire))
-            {
-                robot_in_error_.store(true, std::memory_order_release);
+            RobotState robot_state = static_cast<RobotState>(state_interfaces_[0].get_value());
 
-                RCLCPP_ERROR(get_node()->get_logger(), "Robot gone into error. Call ErrorRecoveryService to safely recover from the error and get into the home position.");
+            if (robot_state == RobotState::eError)
+            {
+                if (!robot_in_error_.load(std::memory_order_acquire))
+                {
+                    robot_in_error_.store(true, std::memory_order_release);
+
+                    RCLCPP_ERROR(get_node()->get_logger(), "Robot gone into error. Call ErrorRecoveryService to safely recover from the error and get into the home position.");
+                }
             }
-        }
-        else
-        {
-            if (robot_in_error_.load(std::memory_order_acquire))
+            else
             {
-                robot_in_error_.store(false, std::memory_order_release);
+                if (robot_in_error_.load(std::memory_order_acquire))
+                {
+                    robot_in_error_.store(false, std::memory_order_release);
 
-                RCLCPP_INFO(get_node()->get_logger(), "Robot recovered from error. you can now start commanding the robot.");
+                    RCLCPP_INFO(get_node()->get_logger(), "Robot recovered from error. you can now start commanding the robot.");
+                }
             }
         }
 

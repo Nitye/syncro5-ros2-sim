@@ -12,10 +12,13 @@ namespace addverb_cobot_controllers
     {
       try
       {
-        // read joint command interface names from parameter "commands"
         commands_ = get_node()->get_parameter("commands").as_string_array();
-
-        states_ = get_node()->get_parameter("states").as_string_array();
+        // states is optional in sim (omit the key from YAML entirely to run without it).
+        if (get_node()->has_parameter("states")) {
+            states_ = get_node()->get_parameter("states").as_string_array();
+        } else {
+            states_ = {};
+        }
       }
       catch (...)
       {
@@ -113,20 +116,25 @@ namespace addverb_cobot_controllers
      */
     controller_interface::return_type EffortController::update(const rclcpp::Time& /*time*/, const rclcpp::Duration& /*period*/)
     {
-      RobotState robot_state = static_cast<RobotState>(state_interfaces_[0].get_value());
-      if (robot_state == RobotState::eError)
+      // robot_state/state is only available on real hardware (GPIO 11).
+      // In simulation states_ is empty, so skip the check entirely.
+      if (!state_interfaces_.empty())
       {
-          in_error_ = true;
-      
-          RCLCPP_ERROR_THROTTLE(
-            get_node()->get_logger(),
-            *get_node()->get_clock(),
-            20000,  // milliseconds
-            "Robot gone into error. Call ErrorRecoveryService to safely recover from the error and get into the home position.");
-      }
-      else 
-      {
-        in_error_ = false;
+          RobotState robot_state = static_cast<RobotState>(state_interfaces_[0].get_value());
+          if (robot_state == RobotState::eError)
+          {
+              in_error_ = true;
+          
+              RCLCPP_ERROR_THROTTLE(
+                get_node()->get_logger(),
+                *get_node()->get_clock(),
+                20000,  // milliseconds
+                "Robot gone into error. Call ErrorRecoveryService to safely recover from the error and get into the home position.");
+          }
+          else 
+          {
+            in_error_ = false;
+          }
       }
 
       effort_mutex_.lock();

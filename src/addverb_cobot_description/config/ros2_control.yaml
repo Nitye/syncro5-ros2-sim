@@ -33,8 +33,9 @@ forward_position_controller:
     interface_name: position
 
 # Vendor VelocityController
-# commands: joint velocity interfaces
-# states:   robot_state/state (mock GPIO — always eMotion in sim)
+# states key intentionally absent in sim — robot_state/state only exists on real
+# hardware (GPIO 11). The controller's on_init() handles the missing parameter
+# gracefully and leaves state_interfaces_ empty; update() guards the [0] access.
 velocity_controller:
   ros__parameters:
     commands:
@@ -44,12 +45,8 @@ velocity_controller:
       - joint4/velocity
       - joint5/velocity
       - joint6/velocity
-    states:
-      - robot_state/state
 
-# Vendor EffortController
-# commands: joint effort interfaces
-# states:   robot_state/state (mock GPIO — always eMotion in sim)
+# Vendor EffortController — same pattern.
 effort_controller:
   ros__parameters:
     commands:
@@ -59,5 +56,3 @@ effort_controller:
       - joint4/effort
       - joint5/effort
       - joint6/effort
-    states:
-      - robot_state/state
