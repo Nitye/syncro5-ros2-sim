@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- heal_effort.urdf.xacro — effort controller mode -->
+<robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find addverb_cobot_description)/urdf/heal.xacro"/>
+  <xacro:include filename="$(find addverb_cobot_description)/urdf/heal_gazebo_plugins.xacro"/>
+  <xacro:include filename="$(find addverb_cobot_description)/urdf/heal_ros2_control_effort.xacro"/>
+</robot>
