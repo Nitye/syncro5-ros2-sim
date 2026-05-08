@@ -10,12 +10,24 @@ controller_manager:
     forward_position_controller:
       type: forward_command_controller/ForwardCommandController
 
-    # Vendor controllers — require robot_state/state (provided by SimHWInterface)
+    # Vendor controllers — robot_state/state optional in sim (states key omitted)
     velocity_controller:
       type: addverb_cobot_controllers/VelocityController
 
     effort_controller:
       type: addverb_cobot_controllers/EffortController
+
+    cartesian_jogging_controller:
+      type: addverb_cobot_controllers/CartesianJoggingController
+
+    joint_jogging_controller:
+      type: addverb_cobot_controllers/JointJoggingController
+
+    ptp_joint_controller:
+      type: addverb_cobot_controllers/PTPJointController
+
+    ptp_tcp_controller:
+      type: addverb_cobot_controllers/PTPTCPController
 
 joint_state_broadcaster:
   ros__parameters: {}
@@ -51,3 +63,63 @@ effort_controller:
       - joint4/effort
       - joint5/effort
       - joint6/effort
+
+# Cartesian jogging: commands are the 6 linear/angular velocity command interfaces
+# exposed by the real HW cartesian_jogging plugin (linear_x/y/z_velocity, angular_x/y/z_velocity).
+# In sim we map these to joint velocity interfaces because GazeboSimSystem has no
+# Cartesian command interface — the URDF must expose velocity command interfaces.
+# states is intentionally omitted so robot_state/state is not required in sim.
+cartesian_jogging_controller:
+  ros__parameters:
+    commands:
+      - joint1/velocity
+      - joint2/velocity
+      - joint3/velocity
+      - joint4/velocity
+      - joint5/velocity
+      - joint6/velocity
+
+# Joint jogging: same as cartesian jogging but per-joint velocity scaling factors.
+# states omitted — no robot_state/state in sim.
+joint_jogging_controller:
+  ros__parameters:
+    commands:
+      - joint1/velocity
+      - joint2/velocity
+      - joint3/velocity
+      - joint4/velocity
+      - joint5/velocity
+      - joint6/velocity
+
+# PTP Joint: commands are position interfaces; states are position state interfaces
+# for feedback. No robot_state/state or TransferState in sim (states omitted).
+ptp_joint_controller:
+  ros__parameters:
+    commands:
+      - joint1/position
+      - joint2/position
+      - joint3/position
+      - joint4/position
+      - joint5/position
+      - joint6/position
+    states:
+      - joint1/position
+      - joint2/position
+      - joint3/position
+      - joint4/position
+      - joint5/position
+      - joint6/position
+
+# PTP TCP: commands are the 6 Cartesian command interfaces exposed by the real HW plugin.
+# In sim these are mapped to joint position interfaces (same as ptp_joint_controller)
+# because GazeboSimSystem has no Cartesian command interface.
+# states omitted — no robot_state/state or TransferState in sim.
+ptp_tcp_controller:
+  ros__parameters:
+    commands:
+      - joint1/position
+      - joint2/position
+      - joint3/position
+      - joint4/position
+      - joint5/position
+      - joint6/position
