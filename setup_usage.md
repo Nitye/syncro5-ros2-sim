@@ -17,27 +17,54 @@
 | `control_msgs` | `ros-humble-control-msgs` (for `FollowJointTrajectory` action) |
 | `kdl_parser` | `ros-humble-kdl-parser` (needed by `utility` package) |
 | `xacro` | `ros-humble-xacro` |
+| **Addverb cobot backend** | Prebuilt headers and shared libraries from Addverb's [`cobot_ros2`](https://github.com/HumanoidAddverb/cobot_ros2) repository, installed at `/opt/addverb/cobot_backend` (see below) |
+
+All ROS dependencies can be installed with `rosdep` (see Build).
+
+### Installing the Addverb cobot backend
+
+The controller and utility packages compile against Addverb's prebuilt backend. Follow the installation steps in Addverb's `cobot_ros2` README, which copy its `cobot_backend` folder into `/opt/addverb/`:
+
+```bash
+sudo mkdir -p /opt/addverb/
+sudo cp -r cobot_backend /opt/addverb/
+```
+
+If the backend is installed somewhere else, pass its location at build time:
+
+```bash
+colcon build --cmake-args -DCOBOT_UI_BACKEND_DIR=/path/to/cobot_backend
+```
+
+If the backend is missing, the build stops with a clear error message.
 
 ---
 
 ## 2. Build
 
 ```bash
-cd ~/ros2_ws/src
-unzip addverb-arm-effort-velocity-controller-mod.zip   # or: git clone ...
+# The repository root is a colcon workspace (packages live in src/)
+git clone https://github.com/Nitye/syncro5-ros2-sim.git ~/addverb_ws
 
 source /opt/ros/humble/setup.bash
-cd ~/ros2_ws
-colcon build --packages-select \
-  addverb_cobot_msgs utility \
-  addverb_cobot_controllers \
-  addverb_cobot_description \
-  addverb_cobot_bringup
+cd ~/addverb_ws
+rosdep install --from-paths src --ignore-src -y
+colcon build
 
 source install/setup.bash
 ```
 
 > `addverb_cobot_msgs` and `utility` must finish before `addverb_cobot_controllers`. `colcon` resolves build order automatically from `package.xml` dependencies.
+
+**Sourcing sets everything up.** Sourcing `install/setup.bash` also sets the environment variables needed at runtime, so no manual exports in `~/.bashrc` are required:
+
+| Variable | Set by | Purpose |
+|---|---|---|
+| `IGN_GAZEBO_RESOURCE_PATH` / `GZ_SIM_RESOURCE_PATH` | `addverb_cobot_description` | Lets Gazebo resolve the arm's `package://` mesh paths |
+| `IGN_GAZEBO_SYSTEM_PLUGIN_PATH` / `GZ_SIM_SYSTEM_PLUGIN_PATH` | `addverb_cobot_description` | Lets Gazebo find the `gz_ros2_control-system` plugin |
+| `LD_LIBRARY_PATH` (`/opt/addverb/cobot_backend/lib`) | `utility` | Lets the controller plugins load Addverb's backend libraries |
+
+Source it in every new terminal, or add `source ~/addverb_ws/install/setup.bash` to your `~/.bashrc`.
 
 ---
 
@@ -311,6 +338,8 @@ ros2 action list                           # list available action servers
 
 | Symptom | Cause | Fix |
 |---|---|---|
+| Build fails: `Addverb cobot backend not found` | Backend not installed at `/opt/addverb/cobot_backend` | Install it (Section 1) or pass `-DCOBOT_UI_BACKEND_DIR=<path>` |
+| Arm is invisible in Gazebo, or no `controller_manager` appears, or controllers fail with `libdata_handler.so: cannot open shared object file` | Workspace not sourced in this terminal | `source install/setup.bash` (it sets the Gazebo and backend library paths) |
 | Controller fails to activate: `missing state interface robot_state/state` | `states:` key present in YAML | Remove the `states:` key entirely from `ros2_control.yaml` for that controller |
 | Arm falls immediately after velocity / jogging controller activates | No publisher connected at activation time | Start the publisher **before** activating (Sections 5, 9) |
 | Arm falls under gravity in effort mode | Zero effort commands | Publish KDL-computed gravity torques continuously |
