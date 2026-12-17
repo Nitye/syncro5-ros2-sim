@@ -11,7 +11,14 @@ find_package(addverb_cobot_msgs REQUIRED)
 
 include_directories(include)
 
-set(COBOT_UI_BACKEND_DIR /opt/addverb/cobot_backend)
+# Addverb's prebuilt cobot backend (headers + shared libraries).
+# Install it from Addverb's cobot_ros2 repository; override the location with
+#   colcon build --cmake-args -DCOBOT_UI_BACKEND_DIR=/path/to/cobot_backend
+set(COBOT_UI_BACKEND_DIR /opt/addverb/cobot_backend CACHE PATH "Addverb cobot backend directory")
+if(NOT EXISTS "${COBOT_UI_BACKEND_DIR}/lib")
+  message(FATAL_ERROR "Addverb cobot backend not found at ${COBOT_UI_BACKEND_DIR}. "
+    "Install it (see setup_usage.md) or pass -DCOBOT_UI_BACKEND_DIR=<path>.")
+endif()
 
 
 
@@ -83,6 +90,11 @@ install(
   ARCHIVE DESTINATION lib
   RUNTIME DESTINATION bin
 )
+
+# Environment hook: sourcing install/setup.bash adds the backend libraries (and
+# their own dependencies, e.g. libsocket_client.so) to LD_LIBRARY_PATH, so the
+# controller plugins can be loaded without exporting it manually.
+ament_environment_hooks("${CMAKE_CURRENT_SOURCE_DIR}/env-hooks/${PROJECT_NAME}.dsv.in")
 
 ament_export_targets(export_${PROJECT_NAME} HAS_LIBRARY_TARGET)
 ament_export_dependencies(addverb_cobot_msgs)

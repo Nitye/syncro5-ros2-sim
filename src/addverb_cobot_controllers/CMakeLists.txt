@@ -7,7 +7,14 @@ endif()
 
 find_package(utility REQUIRED)
 
-set(COBOT_UI_BACKEND_DIR /opt/addverb/cobot_backend)
+# Addverb's prebuilt cobot backend (headers + shared libraries).
+# Install it from Addverb's cobot_ros2 repository; override the location with
+#   colcon build --cmake-args -DCOBOT_UI_BACKEND_DIR=/path/to/cobot_backend
+set(COBOT_UI_BACKEND_DIR /opt/addverb/cobot_backend CACHE PATH "Addverb cobot backend directory")
+if(NOT EXISTS "${COBOT_UI_BACKEND_DIR}/lib")
+  message(FATAL_ERROR "Addverb cobot backend not found at ${COBOT_UI_BACKEND_DIR}. "
+    "Install it (see setup_usage.md) or pass -DCOBOT_UI_BACKEND_DIR=<path>.")
+endif()
 
 
 
