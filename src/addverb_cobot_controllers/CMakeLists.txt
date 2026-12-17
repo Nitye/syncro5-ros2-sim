@@ -120,6 +120,10 @@ add_library(
   SHARED
   src/effort_controller.cpp
   src/velocity_controller.cpp
+  src/cartesian_jogging_controller.cpp
+  src/joint_jogging_controller.cpp
+  src/ptp_joint_controller.cpp
+  src/ptp_tcp_controller.cpp
 )
 
 
